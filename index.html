@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barcode Generator</title>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-barcode"></i>
+                    <span>Barcode Generator</span>
+                </div>
+                <p class="tagline">Create professional barcodes for products, inventory, and more with our easy-to-use tool.</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <div class="tool-container">
+                <h1 class="section-title">Create Your Barcode</h1>
+                
+                <!-- Input Section -->
+                <div class="input-section">
+                    <div class="input-group">
+                        <label for="barcode-input">Enter Barcode Data</label>
+                        <input type="text" id="barcode-input" class="input-field" placeholder="Enter text or numbers to encode..." aria-describedby="input-hint">
+                        <div class="input-hint" id="input-hint">You can enter product codes, numbers, or any alphanumeric text.</div>
+                    </div>
+
+                    <!-- Alert Messages -->
+                    <div class="alert error" id="errorAlert" role="alert">
+                        <i class="fas fa-exclamation-circle"></i> 
+                        <span id="errorMessage">Please enter some data to generate a barcode.</span>
+                    </div>
+                </div>
+
+                <!-- Barcode Type Selection -->
+                <div class="barcode-type-section">
+                    <h2 class="option-title">Select Barcode Type</h2>
+                    <div class="type-options">
+                        <div class="type-option active" data-type="CODE128">
+                            <div class="type-value">CODE128</div>
+                            <div class="type-label">Universal</div>
+                        </div>
+                        <div class="type-option" data-type="EAN13">
+                            <div class="type-value">EAN-13</div>
+                            <div class="type-label">Products</div>
+                        </div>
+                        <div class="type-option" data-type="UPC">
+                            <div class="type-value">UPC-A</div>
+                            <div class="type-label">Retail</div>
+                        </div>
+                        <div class="type-option" data-type="CODE39">
+                            <div class="type-value">CODE39</div>
+                            <div class="type-label">Logistics</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customization Options -->
+                <div class="customization-section">
+                    <div class="customization-toggle" id="customizationToggle">
+                        <i class="fas fa-chevron-right"></i>
+                        <h2 class="option-title">Customization Options</h2>
+                    </div>
+                    <div class="customization-content" id="customizationContent">
+                        <!-- Width -->
+                        <div class="option-group">
+                            <h3 class="option-title">Barcode Width</h3>
+                            <div class="slider-container">
+                                <input type="range" id="widthSlider" min="1" max="5" step="0.5" value="2">
+                                <span class="slider-value" id="widthValue">2px</span>
+                            </div>
+                        </div>
+
+                        <!-- Height -->
+                        <div class="option-group">
+                            <h3 class="option-title">Barcode Height</h3>
+                            <div class="slider-container">
+                                <input type="range" id="heightSlider" min="50" max="200" step="10" value="100">
+                                <span class="slider-value" id="heightValue">100px</span>
+                            </div>
+                        </div>
+
+                        <!-- Color Options -->
+                        <div class="option-group">
+                            <h3 class="option-title">Barcode Color</h3>
+                            <div class="color-options">
+                                <div class="color-option">
+                                    <div class="color-preview active" style="background-color: #000000;" data-color="#000000"></div>
+                                    <div class="color-label">Black</div>
+                                </div>
+                                <div class="color-option">
+                                    <div class="color-preview" style="background-color: #3b82f6;" data-color="#3b82f6"></div>
+                                    <div class="color-label">Blue</div>
+                                </div>
+                                <div class="color-option">
+                                    <div class="color-preview" style="background-color: #10b981;" data-color="#10b981"></div>
+                                    <div class="color-label">Green</div>
+                                </div>
+                                <div class="color-option">
+                                    <div class="color-preview" style="background-color: #ef4444;" data-color="#ef4444"></div>
+                                    <div class="color-label">Red</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="generate-btn" id="generateBtn">
+                        <i class="fas fa-barcode"></i> Generate Barcode
+                    </button>
+                    <button class="download-btn" id="downloadBtn" disabled>
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                    <button class="clear-btn" id="clearBtn">
+                        <i class="fas fa-eraser"></i> Clear
+                    </button>
+                </div>
+
+                <!-- Preview Section -->
+                <div class="preview-section">
+                    <h2 class="option-title">Barcode Preview</h2>
+                    <div class="preview-container" id="previewContainer">
+                        <img id="barcode" alt="Generated barcode will appear here">
+                        <div class="preview-placeholder" id="previewPlaceholder">
+                            <i class="fas fa-barcode"></i>
+                            <p>Your barcode will appear here</p>
+                        </div>
+                    </div>
+                    <div class="preview-info">
+                        <h4>Barcode Information</h4>
+                        <p id="previewDetails">Enter data and select type to generate barcode</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">Why Use Our Barcode Generator?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Lightning Fast</h3>
+                    <p>Generate barcodes in seconds with our optimized processing engine.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <h3>Multiple Formats</h3>
+                    <p>Support for CODE128, EAN-13, UPC-A, CODE39 and more barcode types.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Privacy Focused</h3>
+                    <p>All processing happens in your browser - we never see your data.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Help Center</a>
+                </div>
+                <div class="copyright">
+                    <p>&copy;2025 Made by Abubaker Ghaffar with passion-- Team Creative Babar</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="script.js"></script>
+    
+    <!-- Font Awesome for icons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</body>
+</html>
